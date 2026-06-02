@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Lycéopolis</title>
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--gold:#c9a84c;--gl:#e8c96a;--navy:#0d1b2a;--nm:#1a2e45;--nl:#243b55;--cream:#f5f0e8;--red:#c0392b;--green:#27ae60;--acc:#e67e22;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"DM Sans",sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;overflow-x:hidden;}
+h1,h2,h3{font-family:"Playfair Display",serif;}
+.gold{color:var(--gold);}
+#bgp{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;background-image:radial-gradient(circle,var(--gold) 1px,transparent 1px);background-size:26px 26px;}
+.z1{position:relative;z-index:1;}
+.bg{background:linear-gradient(135deg,var(--gold),var(--gl));color:var(--navy);font-weight:700;border:none;border-radius:7px;padding:11px 22px;cursor:pointer;font-family:"DM Sans",sans-serif;font-size:14px;transition:all .2s;}
+.bg:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.bg:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+.bo{background:transparent;color:var(--gold);border:1.5px solid var(--gold);border-radius:7px;padding:9px 18px;cursor:pointer;font-family:"DM Sans",sans-serif;font-size:13px;transition:all .2s;}
+.bo:hover{background:var(--gold);color:var(--navy);}
+.bd{background:var(--red);color:#fff;border:none;border-radius:7px;padding:8px 14px;cursor:pointer;font-family:"DM Sans",sans-serif;font-size:13px;}
+.card{background:var(--nm);border:1px solid rgba(201,168,76,.18);border-radius:13px;}
+.ch:hover{border-color:var(--gold)!important;background:var(--nl);transform:translateY(-2px);cursor:pointer;transition:all .2s;}
+input[type=text],input[type=password]{background:var(--nl);border:1.5px solid rgba(201,168,76,.3);border-radius:8px;color:var(--cream);padding:11px 14px;width:100%;font-family:"DM Sans",sans-serif;font-size:14px;outline:none;transition:border .2s;}
+input:focus{border-color:var(--gold);}
+select{background:var(--nl);border:1.5px solid rgba(201,168,76,.3);border-radius:8px;color:var(--cream);padding:11px 14px;width:100%;font-family:"DM Sans",sans-serif;outline:none;}
+.scr{display:none;flex-direction:column;}
+.scr.on{display:flex;}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.4px;}
+.bh{background:#1e4d2b;color:#5dde8a;border:1px solid #2ecc71;}
+.bf{background:#4d1e1e;color:#ff6b6b;border:1px solid #c0392b;}
+.bj{background:#1e3a4d;color:#74b9ff;border:1px solid #3498db;}
+.bc{background:#2d2d1e;color:#f9ca24;border:1px solid #f9ca24;}
+.bp{background:#3d2e00;color:#ffd700;border:1px solid #ffd700;}
+.bm{background:#1a3a2a;color:#00e676;border:1px solid #00c853;}
+.bpf{background:#4d001e;color:#ff4081;border:1px solid #ff4081;}
+.bx{background:#2a2a3d;color:#a29bfe;border:1px solid #6c5ce7;}
+.post{background:var(--nm);border:1px solid rgba(201,168,76,.12);border-radius:10px;padding:14px 16px;margin-bottom:11px;}
+.post:hover{border-color:rgba(201,168,76,.28);}
+.post-pin{border-color:var(--gold)!important;background:linear-gradient(135deg,rgba(201,168,76,.07),var(--nm));}
+.sys{text-align:center;padding:7px;font-size:12px;color:rgba(245,240,232,.38);font-style:italic;margin-bottom:8px;}
+.sb::-webkit-scrollbar{width:3px;}
+.sb::-webkit-scrollbar-thumb{background:rgba(201,168,76,.25);border-radius:2px;}
+.vopt{background:var(--nl);border:1.5px solid rgba(201,168,76,.2);border-radius:8px;padding:12px 16px;cursor:pointer;transition:all .2s;margin-bottom:8px;}
+.vopt:hover,.vopt.sel{border-color:var(--gold);background:rgba(201,168,76,.1);}
+.notif{position:fixed;bottom:20px;right:16px;z-index:9999;background:var(--nl);border:1px solid var(--gold);border-radius:10px;padding:11px 18px;max-width:290px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:sli .3s ease;}
+@keyframes sli{from{transform:translateX(110%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+.pbar{height:4px;background:rgba(201,168,76,.14);border-radius:2px;overflow:hidden;}
+.pfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gl));border-radius:2px;transition:width .5s;}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:1000;display:flex;align-items:center;justify-content:center;padding:14px;}
+.mb{background:var(--nm);border:1px solid rgba(201,168,76,.28);border-radius:14px;padding:24px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;}
+.stb{background:var(--nl);border-radius:8px;padding:12px 14px;text-align:center;}
+.lvlb{background:linear-gradient(135deg,var(--gold),var(--gl));color:var(--navy);font-weight:800;border-radius:6px;padding:2px 8px;font-size:12px;display:inline-block;}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(201,168,76,.3);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.hbadge{background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.35);color:var(--gold);font-size:9px;border-radius:4px;padding:1px 5px;font-weight:700;margin-left:3px;}
+.role-card{border:1.5px solid rgba(201,168,76,.15);border-radius:10px;padding:12px;cursor:pointer;transition:all .2s;background:var(--nm);}
+.role-card:hover{border-color:rgba(201,168,76,.5);background:var(--nl);}
+.role-card.selected{border-color:var(--gold);background:rgba(201,168,76,.1);}
+.role-card.disabled{opacity:.4;cursor:not-allowed;}
+@media(max-width:640px){.game-layout{flex-direction:column!important;}.sdbar{width:100%!important;max-height:150px;}}
+</style>
+</head>
+<body>
+<div id="bgp"></div>
+<div id="NC"></div>
+
+<!-- LOGIN -->
+<div id="s-login" class="scr on z1" style="min-height:100vh;align-items:center;justify-content:center;padding:24px;">
+  <div style="width:100%;max-width:340px;">
+    <div style="text-align:center;margin-bottom:36px;">
+      <h1 style="font-size:46px;color:var(--gold);margin-bottom:6px;">Lycéopolis</h1>
+      <p style="color:rgba(245,240,232,.45);font-size:12px;letter-spacing:2px;">LA CITÉ DES LYCÉENS</p>
+    </div>
+    <div class="card" style="padding:24px;">
+      <h2 style="font-size:16px;font-weight:600;margin-bottom:18px;">Connexion</h2>
+      <div style="margin-bottom:14px;">
+        <label style="font-size:11px;color:rgba(245,240,232,.55);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;">Pseudonyme</label>
+        <input type="text" id="lU" placeholder="Votre pseudo" autocomplete="off"/>
+      </div>
+      <div style="margin-bottom:20px;">
+        <label style="font-size:11px;color:rgba(245,240,232,.55);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;">Mot de passe</label>
+        <input type="password" id="lP" placeholder="••••••••"/>
+      </div>
+      <button class="bg" id="lBtn" onclick="doLogin()" style="width:100%;">Se connecter</button>
+      <p id="lErr" style="color:#ff6b6b;font-size:12px;margin-top:10px;display:none;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<div id="s-menu" class="scr z1" style="min-height:100vh;">
+  <div style="background:var(--nm);border-bottom:1px solid rgba(201,168,76,.15);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+    <h1 style="font-size:22px;color:var(--gold);">Lycéopolis</h1>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div id="mInfo"></div>
+      <button class="bo" style="padding:5px 12px;font-size:12px;" onclick="goProfile()">Profil</button>
+      <button class="bo" style="padding:5px 12px;font-size:12px;" onclick="goLB()">🏆</button>
+      <button class="bd" style="padding:5px 10px;font-size:12px;" onclick="doLogout()">Déco</button>
+    </div>
+  </div>
+  <div style="flex:1;padding:14px;max-width:660px;margin:0 auto;width:100%;">
+    <div class="card" style="padding:14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h2 style="font-size:16px;" id="mWel">Bienvenue !</h2>
+        <p style="font-size:12px;color:rgba(245,240,232,.45);" id="mSub"></p>
+      </div>
+      <button class="bg" id="cGBtn" onclick="doCreateGame()">+ Créer une partie</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+      <div class="stb"><div style="font-size:20px;font-weight:700;color:var(--gold);" id="sLvl">0</div><div style="font-size:10px;color:rgba(245,240,232,.45);">Niveau</div></div>
+      <div class="stb"><div style="font-size:20px;font-weight:700;color:var(--gold);" id="sMoney">0€</div><div style="font-size:10px;color:rgba(245,240,232,.45);">Banque</div></div>
+      <div class="stb"><div style="font-size:20px;font-weight:700;color:var(--gold);" id="sExp">0</div><div style="font-size:10px;color:rgba(245,240,232,.45);">EXP</div></div>
+    </div>
+    <div class="card" style="padding:10px 14px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+        <span style="font-size:11px;color:rgba(245,240,232,.45);">Progression</span>
+        <span style="font-size:11px;color:var(--gold);" id="expLbl">0/100</span>
+      </div>
+      <div class="pbar"><div class="pfill" id="expBar" style="width:0%"></div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <h2 style="font-size:15px;font-weight:600;">Parties disponibles</h2>
+      <span id="p2pSt" style="font-size:11px;color:rgba(245,240,232,.35);">Init...</span>
+    </div>
+    <div class="card" style="padding:10px 12px;margin-bottom:10px;display:flex;gap:8px;align-items:center;">
+      <input type="text" id="joinCode" placeholder="Code partie (4 lettres ex: ABCD)" style="flex:1;padding:8px 12px;font-size:13px;" maxlength="4"/>
+      <button class="bg" style="padding:8px 16px;white-space:nowrap;font-size:13px;" onclick="joinByCode()">Rejoindre</button>
+    </div>
+    <div id="gList"></div>
+  </div>
+</div>
+
+<!-- LOBBY -->
+<div id="s-lobby" class="scr z1" style="min-height:100vh;">
+  <div style="background:var(--nm);border-bottom:1px solid rgba(201,168,76,.15);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+    <div>
+      <h1 style="font-size:18px;color:var(--gold);" id="lobTitle">Salon</h1>
+      <p style="font-size:12px;color:rgba(245,240,232,.45);" id="lobSub"></p>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);border-radius:8px;padding:6px 14px;text-align:center;">
+        <div style="font-size:10px;color:rgba(245,240,232,.5);">CODE</div>
+        <div style="font-size:18px;font-weight:800;color:var(--gold);letter-spacing:3px;" id="lobCode">----</div>
+      </div>
+      <button class="bd" onclick="leaveGame()">Quitter</button>
+    </div>
+  </div>
+  <div style="flex:1;padding:14px;max-width:640px;margin:0 auto;width:100%;">
+    <div class="card" style="padding:16px;margin-bottom:12px;">
+      <h2 style="font-size:14px;font-weight:600;margin-bottom:14px;">Choisissez votre rôle</h2>
+      <div id="roleCards" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
+      <button id="confBtn" class="bg" style="width:100%;margin-top:14px;display:none;" onclick="confirmRole()">✓ Confirmer ce rôle</button>
+      <div id="roleConfirmedMsg" style="display:none;margin-top:12px;padding:10px;background:rgba(39,174,96,.1);border:1px solid #27ae60;border-radius:8px;text-align:center;font-size:13px;color:#5dde8a;">✅ Rôle confirmé ! En attente des autres joueurs...</div>
+    </div>
+    <div class="card" style="padding:14px;">
+      <h2 style="font-size:14px;font-weight:600;margin-bottom:10px;">Joueurs connectés <span id="lobCount" style="color:var(--gold);"></span></h2>
+      <div id="lobPlayers" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- JEU -->
+<div id="s-game" class="scr z1" style="min-height:100vh;">
+  <div style="background:var(--nm);border-bottom:1px solid rgba(201,168,76,.2);padding:7px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+    <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+      <h1 style="font-size:14px;font-weight:700;color:var(--gold);" id="gTitle">Partie</h1>
+      <span id="gPhase" class="badge" style="background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.3);font-size:11px;"></span>
+      <span id="gTimer" style="font-size:11px;color:var(--gold);"></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+      <div id="myRBadge"></div>
+      <span style="font-size:13px;font-weight:700;color:var(--gold);" id="gMoney"></span>
+      <button id="voteBtn" class="bg" style="display:none;font-size:12px;padding:5px 11px;" onclick="openVoteM()">🗳️ Voter</button>
+      <button id="lawBtn" class="bg" style="display:none;font-size:12px;padding:5px 11px;" onclick="openLawM()">📜 Loi</button>
+      <button id="minBtn" class="bo" style="display:none;font-size:12px;padding:5px 11px;" onclick="openMinM()">👑 Ministre</button>
+      <button id="giveBtn" class="bo" style="display:none;font-size:12px;padding:5px 11px;" onclick="openGiveM()">💰 Donner</button>
+      <button class="bd" style="font-size:12px;padding:5px 9px;" onclick="leaveGame()">✕</button>
+    </div>
+  </div>
+  <div class="game-layout" style="flex:1;display:flex;min-height:0;overflow:hidden;">
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+      <div id="pinArea" style="background:rgba(201,168,76,.05);border-bottom:1px solid rgba(201,168,76,.14);padding:7px 13px;display:none;"></div>
+      <div id="feed" class="sb" style="flex:1;overflow-y:auto;padding:12px;"></div>
+      <div style="background:var(--nm);border-top:1px solid rgba(201,168,76,.14);padding:9px 10px;">
+        <div style="display:flex;gap:7px;">
+          <input type="text" id="pInput" placeholder="Publier un message..." style="flex:1;padding:9px 12px;font-size:14px;" maxlength="500" onkeydown="if(event.key==='Enter')pubPost()"/>
+          <button class="bg" style="padding:9px 16px;white-space:nowrap;" onclick="pubPost()">Publier</button>
+        </div>
+      </div>
+    </div>
+    <div class="sdbar sb" style="width:200px;background:var(--nm);border-left:1px solid rgba(201,168,76,.1);overflow-y:auto;">
+      <div style="padding:8px 10px;border-bottom:1px solid rgba(201,168,76,.1);">
+        <p style="font-size:10px;color:rgba(245,240,232,.45);text-transform:uppercase;letter-spacing:.5px;">Joueurs <span id="gPCnt" style="color:var(--gold);"></span></p>
+      </div>
+      <div id="sidebar" style="padding:5px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASSEMENT -->
+<div id="s-lb" class="scr z1" style="min-height:100vh;">
+  <div style="background:var(--nm);border-bottom:1px solid rgba(201,168,76,.15);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;">
+    <h1 style="font-size:18px;color:var(--gold);">🏆 Classement</h1>
+    <button class="bo" onclick="goMenu()">← Retour</button>
+  </div>
+  <div style="flex:1;padding:14px;max-width:600px;margin:0 auto;width:100%;">
+    <div id="lbList" style="display:flex;flex-direction:column;gap:7px;"></div>
+  </div>
+</div>
+
+<!-- PROFIL -->
+<div id="s-prof" class="scr z1" style="min-height:100vh;">
+  <div style="background:var(--nm);border-bottom:1px solid rgba(201,168,76,.15);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;">
+    <h1 style="font-size:18px;color:var(--gold);">Mon Profil</h1>
+    <button class="bo" onclick="goMenu()">← Retour</button>
+  </div>
+  <div style="flex:1;padding:14px;max-width:420px;margin:0 auto;width:100%;">
+    <div class="card" style="padding:24px;text-align:center;margin-bottom:12px;">
+      <div id="pAv" style="width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gl));color:var(--navy);"></div>
+      <h2 style="font-size:18px;margin-bottom:6px;" id="pPs"></h2>
+      <span class="lvlb" id="pLvl">Niveau 0</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+      <div class="stb"><div style="font-size:19px;font-weight:700;color:var(--gold);" id="pMoney">0€</div><div style="font-size:10px;color:rgba(245,240,232,.45);">Banque</div></div>
+      <div class="stb"><div style="font-size:19px;font-weight:700;color:var(--gold);" id="pExp">0</div><div style="font-size:10px;color:rgba(245,240,232,.45);">EXP</div></div>
+      <div class="stb"><div style="font-size:19px;font-weight:700;color:var(--gold);" id="pGames">0</div><div style="font-size:10px;color:rgba(245,240,232,.45);">Parties</div></div>
+      <div class="stb"><div style="font-size:19px;font-weight:700;color:var(--gold);" id="pNxt">-</div><div style="font-size:10px;color:rgba(245,240,232,.45);">EXP manquant</div></div>
+    </div>
+    <div class="card" style="padding:12px 14px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+        <span style="font-size:12px;">Progression</span>
+        <span style="font-size:12px;color:var(--gold);" id="pExpLbl"></span>
+      </div>
+      <div class="pbar"><div class="pfill" id="pExpBar" style="width:0%"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div id="m-vote" class="mo" style="display:none;"><div class="mb">
+  <h2 style="font-size:17px;margin-bottom:5px;">🗳️ Vote — Élections</h2>
+  <p style="font-size:12px;color:rgba(245,240,232,.45);margin-bottom:14px;">Choisissez un candidat ou votez blanc</p>
+  <div id="voteCands"></div>
+  <div style="display:flex;gap:8px;margin-top:8px;">
+    <button class="bg" style="flex:1;" onclick="submitVote()">Valider mon vote</button>
+    <button class="bo" onclick="CM('m-vote')">Annuler</button>
+  </div>
+</div></div>
+
+<div id="m-law" class="mo" style="display:none;"><div class="mb">
+  <h2 style="font-size:17px;margin-bottom:16px;">📜 Proposer une Loi</h2>
+  <div style="margin-bottom:12px;">
+    <label style="font-size:11px;color:rgba(245,240,232,.55);display:block;margin-bottom:4px;">Intitulé de la loi</label>
+    <input type="text" id="lawT" placeholder="Ex: Taxe sur les transports..." maxlength="100"/>
+  </div>
+  <div style="margin-bottom:16px;">
+    <label style="font-size:11px;color:rgba(245,240,232,.55);display:block;margin-bottom:4px;">Montant par joueur (max 7000€)</label>
+    <input type="text" id="lawA" placeholder="Montant en €"/>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button class="bg" style="flex:1;" onclick="submitLaw()">Soumettre</button>
+    <button class="bo" onclick="CM('m-law')">Annuler</button>
+  </div>
+</div></div>
+
+<div id="m-mvote" class="mo" style="display:none;"><div class="mb">
+  <h2 style="font-size:17px;margin-bottom:8px;">⚖️ Vote ministériel</h2>
+  <p id="mvTxt" style="font-size:13px;color:rgba(245,240,232,.7);margin-bottom:16px;"></p>
+  <div style="display:flex;gap:8px;">
+    <button class="bg" style="flex:1;" onclick="mVote(true)">✓ Approuver</button>
+    <button class="bd" style="flex:1;" onclick="mVote(false)">✗ Rejeter</button>
+  </div>
+</div></div>
+
+<div id="m-min" class="mo" style="display:none;"><div class="mb">
+  <h2 style="font-size:17px;margin-bottom:6px;">👑 Nommer des Ministres</h2>
+  <p style="font-size:12px;color:rgba(245,240,232,.45);margin-bottom:12px;">Places restantes : <span style="color:var(--gold);" id="minSlots">4</span></p>
+  <div id="minList" style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;"></div>
+  <button class="bo" style="width:100%;" onclick="CM('m-min')">Fermer</button>
+</div></div>
+
+<div id="m-give" class="mo" style="display:none;"><div class="mb">
+  <h2 style="font-size:17px;margin-bottom:6px;">💰 Donner de l'argent</h2>
+  <p style="font-size:12px;color:rgba(245,240,232,.45);margin-bottom:12px;">Budget restant : <span style="color:var(--gold);" id="giveBudget">200</span>€</p>
+  <div style="margin-bottom:10px;">
+    <label style="font-size:11px;color:rgba(245,240,232,.55);display:block;margin-bottom:4px;">Joueur</label>
+    <select id="givePlayer"></select>
+  </div>
+  <div style="margin-bottom:14px;">
+    <label style="font-size:11px;color:rgba(245,240,232,.55);display:block;margin-bottom:4px;">Montant (max 200€ total)</label>
+    <input type="text" id="giveAmt" placeholder="Montant en €"/>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button class="bg" style="flex:1;" onclick="submitGive()">Donner</button>
+    <button class="bo" onclick="CM('m-give')">Annuler</button>
+  </div>
+</div></div>
+
+<div id="m-pview" class="mo" style="display:none;"><div class="mb">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <h2 style="font-size:17px;">Profil joueur</h2>
+    <button class="bo" style="padding:4px 12px;font-size:12px;" onclick="CM('m-pview')">✕</button>
+  </div>
+  <div id="pViewContent"></div>
+</div></div>
+
+<script>
+// ================================================================
+// 306 COMPTES
+// ================================================================
+var UDB = {"momo":"momo78","luffy":"zoro1111","goku":"ssj4","thomas":"r834sk","kiwi_jaune":"srt065","testeur002":"greay67","pr\u00e9sidents_futuriste":"gtw54","TSD":"ornelia","ShadowLyc":"A7kP9mX2","TitanEleve":"Bv3nQ8wT","GokuLyc\u00e9e":"C9xL2pR7","NovaStud":"D4mK8vP1","BlazeJunior":"E2qW7tY9","Storm42":"F5rT8uN3","PhoenixHigh":"G1pL6mQ9","DragonX":"H8kV3xZ2","LunaEleve":"J4nB7wR5","NeoLyc\u00e9e":"K9mP2vT8","RavenStud":"L3qX6nY1","IcePlayer":"M7tR9kP4","FireTeen":"N2wV5mQ8","Galaxy42":"P6kL3xT9","ZenithLyc":"Q1mN8vR4","VortexJunior":"R9pT2wY7","MysticHigh":"S4kM7vP3","EchoUser":"T8nQ5xZ2","NovaFr":"U3mL9wR6","ThunderX":"V7pT2kN1","SkyLyc\u00e9e":"W5qV8mP4","WolfStud":"X9nR3wT7","Panda42":"Y2kM6vQ1","LionPro":"Z4pL8xR9","EagleJunior":"A6mT3wN2","SharkHigh":"B1qV7kP5","FoxUser":"C8nL4xY3","BearTeen":"D3mR9wT6","HawkEleve":"E7pK2vQ8","OwlLyc\u00e9e":"F5nT8mR1","NinjaStud":"G9kL3wP4","SamuraiX":"H2qV6xN7","Viking42":"J4mT9wR2","PirateHigh":"K8pL5vQ1","KnightUser":"L3nR7wT6","WizardTeen":"M7kM2xP9","MageEleve":"N1qV8wR4","RogueLyc":"P5mL3xT2","ArcherPro":"Q9nR6vY7","SpartanX":"R2kT4wP1","Gladiator":"S6mV9xN3","Legend42":"T8qL2wR5","HeroUser":"U3nM7vT9","ChampionX":"V7pR4xQ2","BossEleve":"W1kT8wN6","KingLyc\u00e9e":"X5mL3vP4","QueenStud":"Y9nR2xT7","PrinceJunior":"Z4kV6wQ1","Princess42":"A8mL9xR3","RoyalHigh":"B2qT5vN6","EliteUser":"C6nM8wP4","ProTeen":"D1kR7xT9","MasterX":"E9mV3wQ2","LegendFr":"F4nL6xR8","GhostPlayer":"G7qT2vP1","ShadowStud":"H3mR9wN5","DarkJunior":"J8kL4xT7","LightHigh":"K2qV6mP9","StarUser":"L5nR8wQ3","MoonTeen":"M9kT3vN1","SunEleve":"N4mL7xR2","GalaxyLyc":"P8qV2wT6","Comet42":"Q1nM5xP9","MeteorStud":"R6kR9wN4","AstroJunior":"S3mT7vQ8","RocketHigh":"T7nL2wP5","LaserUser":"U9kM4xR1","PixelTeen":"V2qV7wT3","ByteEleve":"W5nL9xP6","CodeLyc\u00e9e":"X8mR3vQ2","HackStud":"Y1kT6wN4","GeekJunior":"Z4qV8xP7","NerdHigh":"A7nM2wR9","ProGamer":"B3kL5vT1","NoobSlayer":"C9qR8xP2","TryHard":"D2mT4wN6","Sweat42":"E6kV9xQ3","ClutchX":"F1nL7wR8","CarryMe":"G5qM3vT4","MVPStud":"H8kR2xP9","BossLyc":"J3qV6wN1","KingFr":"K7mL9xT5","Queen42":"L2nR4vP8","DukeHigh":"M6kT8wQ2","BaronUser":"N9qM3xR7","LordTeen":"P4nL6vT1","LadyEleve":"Q8kR2wN5","KnightLyc":"R3mV7xP9","WarriorX":"S7qT4wR2","SamuraiHigh":"U5kL3vQ8","NinjaUser":"V9qR6wT4","Assassin":"W2mV8xN7","Sniper42":"X6kL4wP3","RangerHigh":"Y1qT9xR5","ArcherX":"Z4nM7vP2","MageUser":"A8kR3wT6","DruidTeen":"B3mV9xN1","Paladin":"C7qL2wR4","Crusader":"D2nM6xP8","FlashLyc":"E9kT5vQ3","SpeedX":"F4qR8wN7","Turbo42":"G8mV2xP1","DriftHigh":"H3nL7wT5","RocketUser":"J7kM9xR2","BlazeTeen":"K1qV4wP6","Inferno":"L5nR8xT9","FrostEleve":"M9kL3vQ4","ThunderLyc":"N2qM7wR1","StormStud":"P6kT9xN5","Lightning":"Q1nV4wP8","Cyclone":"R5mL8xT2","Tornado42":"S9qR3vN6","Hurricane":"T4kM7wP1","GalaxyX":"U8nT2xR5","NebulaHigh":"V3qL6wN9","OrionUser":"W7mR9xP4","SiriusTeen":"X2kV5wT8","VegaEleve":"Y6nM1xR3","Polaris":"Z9qL4wP7","AstroLyc":"A3kT8vN2","CosmoStud":"B7mR2xP5","Quantum":"C1qV6wT9","Neutron":"D5nL9xR4","Proton42":"E9kM3wP8","Electron":"F4qT7vN1","PixelHigh":"G8nR2xP6","ByteUser":"H2kV6wT3","CodeMaster":"J6mL9xR7","HackLord":"K1qT4vP2","Debug42":"L5nM8wN9","ErrorX":"M9kR3xT4","GlitchHigh":"N3qV7wP8","VirusUser":"P7mL2xR1","TrojanTeen":"Q2kT6vN5","Phantom":"R6nM9wP3","Spectre":"S1qR4xT7","GhostX":"T5mV8wN2","Reaper42":"U9kL3xP6","GrimHigh":"V4qT7wR1","ChaosUser":"W8nM2xN5","VoidTeen":"X3kR6vP9","AbyssEleve":"Y7mV1wT4","EclipseLyc":"Z2qL5xR8","SolarStud":"A6nT9wP3","LunarHigh":"B1kM4xN7","StarLord":"C5qR8wT2","CometX":"D9mV3xP6","Meteor42":"E4kL7wR1","Asteroid":"F8nT2vN5","BlackHole":"G3qM6xP9","Supernova":"H7kR1wT4","BigBang":"J2nV5xR8","Infinity":"K6mL9wP3","Eternal":"L1qT4vN7","LegendX":"M5nM8xR2","Mythic":"N9kR3wP6","Epic42":"P4qV7xT1","Heroic":"Q8mL2wN5","Legendary":"R3kT6xP9","GodMode":"S7nM1wR4","UltraX":"T2qV5xN8","MegaHigh":"U6kL9wP3","HyperUser":"V1nR4xT7","OmegaTeen":"W5mV8wN2","AlphaEleve":"X9qL3xR6","BetaLyc":"Y4kT7vP1","GammaStud":"Z8nM2wR5","Delta42":"A3qV6xN9","SigmaHigh":"B7kL1wP4","OmegaX":"C2nR5xT8","ZenithUser":"D6mV9wN3","ApexTeen":"E1qL4xR7","PrimeEleve":"F5nT8wP2","EliteX":"G9kM3vN6","Supreme":"H4qR7xT1","Ultimate":"J8nM2wP5","EternalX":"K3qV6xR9","Immortal":"L7kL1wN4","Divine":"M2nT5xP8","Sacred":"N6mR9wT3","Mystic42":"P1qV4xN7","Enchanted":"Q5nL8wR2","Magical":"R9kT3vP6","WizardX":"S4qM7xT1","Sorcerer":"T8nR2wN5","Warlock":"U3kV6xP9","DruidHigh":"V7mL1wR4","Shaman":"W2qT5xN8","RangerX":"X6nM9wP3","Hunter42":"Y1kR4vT7","ArcherHigh":"Z5qV8xN2","SniperUser":"A9mL3wP6","Marksman":"B4qT7xR1","Gunner":"C8nM2vN5","TankTeen":"D3kR6wP9","Healer":"E7mV1xT4","SupportX":"F2qL5wR8","DPS42":"G6nT9xP3","CarryHigh":"H1kM4wN7","FrenchLyc":"J5qR8xT2","Paris42":"K9nV3wP6","LyonHigh":"L4mL7xR1","Marseille":"M8qT2vN5","BordeauxX":"N3kM6wP9","NiceUser":"P7nR1xT4","Toulouse":"Q2qV5wN8","Nantes42":"R6mL9xP3","Strasbourg":"S1nT4wR7","Grenoble":"T5kM8xN2","LilleHigh":"U9qR3vP6","RennesX":"V4mV7wT1","ReimsUser":"W8nL2xN5","LeHavre":"X3kT6wP9","SaintEtienne":"Y7mR1xT4","Toulon42":"Z2qV5wN8","AngersHigh":"A6mL9xR3","Nimes":"B1nT4vP7","Avignon":"C5kM8wN2","BastiaX":"D9qR3xT6","Ajaccio":"E4mV7wP1","CalviUser":"F8nL2xN5","Lyc\u00e9eKing":"G3kT6wR9","Coll\u00e8geX":"H7mR1vP4","BacPro":"J2qV5xT8","Terminale":"K6nM9wN3","Seconde42":"L1qL4xR7","Premiere":"M5kT8vP2","MathSup":"N9mR3wT6","MathSpe":"P4qV7xN1","Physique":"Q8nM2wP5","ChimieX":"R3kT6vR9","SVT42":"S7mL1xT4","Histoire":"T2qR5wN8","GeoHigh":"U6nV9xP3","Anglais":"V1mL4wR7","Espagnol":"W5kT8xN2","Allemand":"X9qM3wP6","Italien":"Y4nR7xT1","Portugais":"Z8mV2wN5","SportifX":"A3kL6xP9","Musique":"B7qT1wR4","Artiste":"C2nM5xT8","Theatre":"D6kR9wN3","Danse42":"E1qV4xP7","PhotoX":"F5mL8wT2","Cinema":"G9nT3xR6","Manga":"H4kM7vN1","AnimeX":"J8qR2wP5","GamerPro":"K3nV6xT9","Streamer":"L7mL1wR4","YouTuber":"M2qT5xN8","TikTokeur":"N6kM9wP3","Influenceur":"P1nR4xT7","Cr\u00e9ateur":"Q5mV8wN2","Designer":"R9kL3xP6","D\u00e9veloppeur":"S4qT7wR1","Codeur42":"T8nM2xN5","HackerX":"U3kR6wP9","BotMaster":"V7mV1xT4","IA42":"W2qL5wN8","FutureLyc":"X6nT9xR3","TechnoHigh":"Y1kM4wP7","RobotX":"Z5qR8xT2","Drone42":"A9mV3wN6","VRUser":"B4kL7xR1","Metaverse":"C8nT2wP5","Crypto":"D3qM6xT9","Bitcoin":"E7kR1wN4","NFTX":"F2nV5xP8","Web3":"G6mL9wR3","Blockchain":"H1qT4xN7","Satoshi":"J5kM8wP2","Vitalik":"K9nR3xT6","Elon42":"L4qV7wN1","MuskX":"M8mL2xR5","GrokHigh":"N3kT6wP9","xAIUser":"P7qR1xT4","Neural":"Q2nM5wN8","QuantumX":"R6kV9xR3","Singularity":"S1mL4wT7","Futuriste":"T5qT8xP2","Vision42":"U9nM3wN6","Innovateur":"V4kR7xT1","Cr\u00e9atif":"W8qV2wP5","G\u00e9nieX":"X3nL6xR9","Einstein":"Y7mT1wN4","Newton42":"Z2kM5xP8","CurieHigh":"A6qR9wT3","TeslaX":"B1nV4xN7","Edison":"C5mL8wP2","BellUser":"D9kT3xR6","DaVinci":"E4qM7wN1","Picasso":"F8nR2xT5","VanGogh":"G3kV6wP9","Monet42":"H7mL1xR4","Renoir":"J2qT5wN8","Cezanne":"K6nM9xP3","Gauguin":"L1qR4wT7","MatisseX":"M5kV8xN2"};
+
+// ================================================================
+// STATE
+// ================================================================
+var CU=null,myPeer=null,myPeerId=null,conns={},isHost=false,hostPeerId=null;
+var G=null,CGID=null,SROLE=null,SVOTE=null,LPC=0,TI=null,PI=null;
+var lastPing={},knownGames={};
+
+// ================================================================
+// LOCAL STORAGE
+// ================================================================
+function loadLocal(){try{return JSON.parse(localStorage.getItem("lyc_local")||"null")||initLocal();}catch(e){return initLocal();}}
+function initLocal(){var d={};Object.keys(UDB).forEach(function(u){d[u]={pseudo:u,level:0,exp:0,money:0,gamesPlayed:0,lastGameCreate:0};});return d;}
+function saveLocal(d){localStorage.setItem("lyc_local",JSON.stringify(d));}
+function getAcc(u){var d=loadLocal();if(!d[u])d[u]={pseudo:u,level:0,exp:0,money:0,gamesPlayed:0,lastGameCreate:0};return d[u];}
+function setAcc(u,fn){var d=loadLocal();if(!d[u])d[u]={pseudo:u,level:0,exp:0,money:0,gamesPlayed:0,lastGameCreate:0};fn(d[u]);saveLocal(d);}
+function mergeAccounts(accounts){if(!accounts)return;var d=loadLocal();Object.entries(accounts).forEach(function(e){var u=e[0],a=e[1];if(!d[u])d[u]={pseudo:u,level:0,exp:0,money:0,gamesPlayed:0,lastGameCreate:0};if((a.exp||0)>(d[u].exp||0)){d[u].exp=a.exp;d[u].level=calcLvl(a.exp);}if((a.money||0)>(d[u].money||0))d[u].money=a.money;if((a.gamesPlayed||0)>(d[u].gamesPlayed||0))d[u].gamesPlayed=a.gamesPlayed;});saveLocal(d);}
+function addExp(u,n){setAcc(u,function(a){a.exp=(a.exp||0)+n;a.level=calcLvl(a.exp);});}
+function addMoney(u,n){setAcc(u,function(a){a.money=(a.money||0)+n;});}
+
+// ================================================================
+// EXP / NIVEAU
+// ================================================================
+function expToLvl(l){if(l<=0)return 0;var t=0;for(var i=0;i<l;i++)t+=100+i*20;return t;}
+function calcLvl(exp){var l=0;while(exp>=expToLvl(l+1)&&l<10000)l++;return l;}
+function expForNext(l){return 100+l*20;}
+function expInLvl(exp,l){return exp-expToLvl(l);}
+function sal(l){return 1000+l*100;}
+
+// ================================================================
+// ROLES
+// ================================================================
+var RCFG=[
+  {id:"candidate_honest",lbl:"Candidat Honnête",max:8,icon:"🎙️",bc:"bh",desc:"Aux élections. Votre rôle exact visible par vous seul."},
+  {id:"candidate_fraud",lbl:"Candidat Frauduleux",max:2,icon:"🎭",bc:"bf",desc:"Corrompu. Visible uniquement entre frauduleux."},
+  {id:"journalist",lbl:"Journaliste",max:3,icon:"📰",bc:"bj",desc:"Épingle 1 message. Peut voter."},
+  {id:"civil",lbl:"Citoyen",max:Infinity,icon:"🏛️",bc:"bc",desc:"Peut voter. Participe à la vie de la cité."}
+];
+function rlbl(r){return {candidate_honest:"Candidat Honnête",candidate_fraud:"Candidat Frauduleux",journalist:"Journaliste",civil:"Citoyen",president_honest:"Président",president_fraud:"Président Frauduleux",minister:"Ministre",candidate_public:"Candidat"}[r]||r||"—";}
+function rdsp(r){return {candidate_honest:"🎙️ Cand. Honnête",candidate_fraud:"🎭 Cand. Frauduleux",journalist:"📰 Journaliste",civil:"🏛️ Citoyen",president_honest:"🏛️ Président",president_fraud:"🎭 Prés. Frauduleux",minister:"⚡ Ministre",candidate_public:"🗳️ Candidat"}[r]||rlbl(r);}
+function rbc(r){return {candidate_honest:"bh",candidate_fraud:"bf",journalist:"bj",civil:"bc",president_honest:"bp",president_fraud:"bpf",minister:"bm",candidate_public:"bx"}[r]||"bc";}
+
+// VISIBILITÉ DES RÔLES — règle clé du jeu
+// - Soi-même : toujours son vrai rôle
+// - candidate_honest vu par autrui : "candidat" sans précision
+// - candidate_fraud vu par non-frauduleux : "candidat" sans précision
+// - candidate_fraud vu par frauduleux/président frauduleux : vrai rôle
+function visRole(tR,tP){
+  if(!tR)return null;
+  if(tP===CU)return tR; // je me vois toujours
+  if(tR==="candidate_honest")return "candidate_public"; // les autres ne savent pas si honnête
+  if(tR==="candidate_fraud"){
+    var myR=G&&G.players&&G.players[CU]?G.players[CU].role:null;
+    return(myR==="candidate_fraud"||myR==="president_fraud")?"candidate_fraud":"candidate_public";
+  }
+  return tR;
+}
+
+// ================================================================
+// PEERJS
+// ================================================================
+function genCode(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r="";for(var i=0;i<4;i++)r+=c[Math.floor(Math.random()*c.length)];return r;}
+function hostIdFromCode(code){return "lyc-h-"+code.toUpperCase();}
+
+function initPeer(id,cb){
+  if(myPeer){try{myPeer.destroy();}catch(e){}}
+  myPeer=new Peer(id,{debug:0});
+  myPeer.on("open",function(pid){myPeerId=pid;setP2PSt("🟢 Connecté");if(cb)cb(pid);});
+  myPeer.on("connection",function(conn){handleIncoming(conn);});
+  myPeer.on("error",function(err){if(err.type==="unavailable-id"&&cb)cb(null);else setP2PSt("🔴 Erreur P2P");});
+  myPeer.on("disconnected",function(){try{myPeer.reconnect();}catch(e){};});
+}
+
+function handleIncoming(conn){
+  conn.on("open",function(){
+    conns[conn.peer]=conn; lastPing[conn.peer]=Date.now();
+    if(isHost&&G){conn.send({type:"FULL_STATE",state:G});conn.send({type:"ACCOUNTS",accounts:loadLocal()});}
+    updateSidebarCount();
+  });
+  conn.on("data",function(msg){handleMsg(msg,conn.peer);});
+  conn.on("close",function(){peerLeft(conn.peer);});
+  conn.on("error",function(){peerLeft(conn.peer);});
+}
+
+function connectTo(hid,cb){
+  var conn=myPeer.connect(hid,{reliable:true});
+  var done=false;
+  var timeout=setTimeout(function(){if(!done){done=true;if(cb)cb(false);}},8000);
+  conn.on("open",function(){
+    if(done)return; done=true; clearTimeout(timeout);
+    conns[hid]=conn; lastPing[hid]=Date.now(); hostPeerId=hid;
+    conn.send({type:"JOIN",pseudo:CU,peerId:myPeerId});
+    updateSidebarCount(); if(cb)cb(true);
+  });
+  conn.on("data",function(msg){handleMsg(msg,hid);});
+  conn.on("close",function(){peerLeft(hid);});
+  conn.on("error",function(){if(!done){done=true;clearTimeout(timeout);if(cb)cb(false);}});
+}
+
+function send(pid,msg){var c=conns[pid];if(c&&c.open)try{c.send(msg);}catch(e){}}
+function broadcast(msg,excl){Object.keys(conns).forEach(function(pid){if(pid!==excl)send(pid,msg);});}
+function broadcastState(){if(isHost&&G)broadcast({type:"FULL_STATE",state:G});}
+
+function handleMsg(msg,from){
+  if(!msg||!msg.type)return;
+  lastPing[from]=Date.now();
+  switch(msg.type){
+    case "GAME_ANNOUNCE":
+      knownGames[msg.gameId]=msg;
+      if(document.getElementById("s-menu").classList.contains("on"))renderGamesList();
+      break;
+    case "JOIN":
+      if(!isHost||!G)break;
+      if(Object.keys(G.players).length>=50){send(from,{type:"DENIED",reason:"Partie pleine."});break;}
+      if(!G.players[msg.pseudo]){
+        var acc=getAcc(msg.pseudo);var lv=calcLvl(acc.exp||0);
+        G.players[msg.pseudo]={pseudo:msg.pseudo,role:null,roleConfirmed:false,online:true,peerId:from,moneyThisGame:sal(lv),voted:false,voteFor:null};
+        G.p2p=G.p2p||{}; G.p2p[from]=msg.pseudo;
+        sysPost(G,msg.pseudo+" a rejoint la partie.");
+      } else {
+        G.players[msg.pseudo].online=true; G.players[msg.pseudo].peerId=from;
+        G.p2p=G.p2p||{}; G.p2p[from]=msg.pseudo;
+      }
+      send(from,{type:"FULL_STATE",state:G});
+      broadcast({type:"FULL_STATE",state:G},from);
+      break;
+    case "FULL_STATE":
+      G=msg.state; if(G&&G.id)CGID=G.id;
+      // Reconnexion : naviguer vers le bon écran
+      if(window._rejoinScreen){
+        var scr=window._rejoinScreen;
+        window._rejoinScreen=null;
+        // Restaurer rôle local si on l'avait
+        if(SROLE&&G.players[CU]&&!G.players[CU].roleConfirmed){
+          G.players[CU].role=SROLE;
+        }
+        if(scr==="s-game"&&G.players[CU]&&G.players[CU].roleConfirmed){
+          goGame();
+        } else if(G.phase!=="lobby"&&G.players[CU]&&G.players[CU].roleConfirmed){
+          goGame();
+        } else {
+          showScr("s-lobby");renderLobby();
+        }
+      } else {
+        refreshCurrentScreen();
+      }
+      break;
+    case "ACCOUNTS":
+      mergeAccounts(msg.accounts); break;
+    case "ACTION":
+      if(!isHost)break;
+      processAction(msg.action,from);
+      broadcastState();
+      broadcast({type:"ACCOUNTS",accounts:loadLocal()});
+      break;
+    case "PING": send(from,{type:"PONG"}); break;
+    case "PONG": lastPing[from]=Date.now(); break;
+    case "DENIED": notif(msg.reason,"error"); goMenu(); break;
+    case "NEW_HOST": becomeHost(); break;
+  }
+}
+
+function peerLeft(pid){
+  var pseudo=G&&G.p2p?G.p2p[pid]:null;
+  delete conns[pid]; delete lastPing[pid];
+  if(G&&pseudo&&G.players[pseudo]){
+    G.players[pseudo].online=false;
+    if(isHost){sysPost(G,pseudo+" s'est déconnecté.");broadcastState();}
+  }
+  if(pid===hostPeerId&&!isHost)hostMigration();
+  updateSidebarCount();
+}
+
+function hostMigration(){
+  var peers=Object.keys(conns);peers.push(myPeerId);peers.sort();
+  if(peers[0]===myPeerId){notif("L'hôte a quitté. Vous devenez hôte !","info");becomeHost();}
+  else{hostPeerId=peers[0];notif("Nouvel hôte élu.","info");}
+}
+
+function becomeHost(){
+  isHost=true; hostPeerId=myPeerId;
+  if(G){G.hostPeerId=myPeerId;broadcastState();startPing();}
+  notif("Vous êtes maintenant l'hôte.","success");
+}
+
+function startPing(){
+  if(PI)clearInterval(PI);
+  PI=setInterval(function(){
+    broadcast({type:"PING"});
+    var now=Date.now();
+    Object.keys(conns).forEach(function(pid){if(now-(lastPing[pid]||0)>12000)peerLeft(pid);});
+    if(isHost&&G&&!G.finished)announceGame();
+  },4000);
+}
+
+// ================================================================
+// ACTIONS (client → hôte ou hôte direct)
+// ================================================================
+function doAction(action){
+  if(isHost){processAction(action,myPeerId);broadcastState();broadcast({type:"ACCOUNTS",accounts:loadLocal()});}
+  else if(hostPeerId)send(hostPeerId,{type:"ACTION",action:action});
+}
+
+function processAction(action,from){
+  if(!G)return;
+  var pseudo=action.pseudo||(G.p2p?G.p2p[from]:null)||(from===myPeerId?CU:null);
+  if(!pseudo)return;
+  switch(action.type){
+    case "SELECT_ROLE":
+      if(G.players[pseudo]&&!G.players[pseudo].roleConfirmed)G.players[pseudo].role=action.role;
+      break;
+    case "CONFIRM_ROLE":
+      if(!G.players[pseudo])break;
+      var cnt=cntRoles(G),cfg=RCFG.find(function(r){return r.id===action.role;});
+      if(!cfg)break;
+      var myR2=G.players[pseudo].role;
+      var others=(cnt[action.role]||0)-(myR2===action.role?1:0);
+      if(cfg.max!==Infinity&&others>=cfg.max){send(from,{type:"DENIED",reason:"Rôle plein !"});break;}
+      G.players[pseudo].role=action.role;
+      G.players[pseudo].roleConfirmed=true;
+      if(G.phase==="lobby"){G.phase="free";G.freePhaseStart=Date.now();sysPost(G,"🏛️ La partie commence ! Phase libre — vote dans 100 min si conditions remplies.");}
+      break;
+    case "POST":
+      if(!G.posts)G.posts=[];
+      G.posts.push({author:pseudo,role:G.players[pseudo]?G.players[pseudo].role:null,content:action.content,time:Date.now(),isSystem:false});
+      break;
+    case "PIN":
+      if(!G.pinnedPosts)G.pinnedPosts={};
+      if(G.players[pseudo]&&G.players[pseudo].role==="journalist"){
+        if(G.pinnedPosts[pseudo]===action.idx)delete G.pinnedPosts[pseudo];
+        else G.pinnedPosts[pseudo]=action.idx;
+      } break;
+    case "VOTE":
+      if(!G.players[pseudo]||G.players[pseudo].voted)break;
+      G.players[pseudo].voted=true; G.players[pseudo].voteFor=action.voteFor;
+      break;
+    case "SUBMIT_LAW":
+      if(G.activeLaw)break;
+      G.activeLaw={title:action.title,amount:action.amount,votes:{},proposedBy:pseudo};
+      sysPost(G,"📜 Loi de "+pseudo+' : "'+action.title+'" — '+action.amount+"€/joueur. Vote ministres...");
+      break;
+    case "MINISTER_VOTE":
+      if(!G.activeLaw)break;
+      G.activeLaw.votes[pseudo]=action.approve;
+      resolveLaw(G); break;
+    case "NOMINATE":
+      var tgt=action.target;
+      if(!G.players[tgt])break;
+      var isH=G.players[pseudo]&&G.players[pseudo].role==="president_honest";
+      var sk=isH?"ministerSlotsLeft":"fraudMinisterSlotsLeft";
+      var slots=G[sk]!==undefined?G[sk]:4;
+      if(slots<=0)break;
+      G.players[tgt].role="minister";
+      if(!G.ministers)G.ministers=[];
+      G.ministers.push({pseudo:tgt,appointedBy:pseudo});
+      G[sk]=slots-1;
+      addExp(tgt,5);
+      sysPost(G,"👑 "+tgt+" nommé(e) Ministre par "+pseudo+" !");
+      break;
+    case "GIVE_MONEY":
+      var sp=G.giveMoneySpent||0,amt=action.amount,tgt2=action.target;
+      if(sp+amt>200||!G.players[tgt2])break;
+      G.players[tgt2].moneyThisGame=(G.players[tgt2].moneyThisGame||0)+amt;
+      G.giveMoneySpent=sp+amt;
+      sysPost(G,"💰 "+pseudo+" a donné "+amt+"€ à "+tgt2+".");
+      break;
+  }
+}
+
+function resolveLaw(g){
+  if(!g.activeLaw)return;
+  var yes=Object.values(g.activeLaw.votes).filter(function(v){return v===true;}).length;
+  var no=Object.values(g.activeLaw.votes).filter(function(v){return v===false;}).length;
+  var mins=Object.values(g.players).filter(function(p){return p.role==="minister";}).length;
+  if(yes>=2){
+    var amt=g.activeLaw.amount,tot=0;
+    Object.values(g.players).forEach(function(p){
+      if(p.role==="minister"||p.role==="president_fraud"||p.role==="president_honest")return;
+      var maxT=Math.floor(p.moneyThisGame*.75),tax=Math.min(amt,maxT);
+      p.moneyThisGame=Math.max(0,p.moneyThisGame-tax);tot+=tax;
+    });
+    g.fraudTaxTotal=(g.fraudTaxTotal||0)+tot;
+    sysPost(g,"✅ Loi adoptée ! "+tot+"€ collectés.");
+    g.activeLaw=null;
+  } else if(yes+no>=mins){
+    sysPost(g,"❌ Loi rejetée par les ministres.");
+    g.activeLaw=null;
+  }
+}
+
+// ================================================================
+// TIMER PHASES
+// ================================================================
+function startTimer(){stopTimer();TI=setInterval(tickPhase,5000);tickPhase();}
+function stopTimer(){if(TI){clearInterval(TI);TI=null;}}
+
+function tickPhase(){
+  if(!G)return;
+  var now=Date.now(),el,nc,nv,ok;
+  if(G.phase==="free"){
+    el=(now-G.freePhaseStart)/60000;
+    nc=cntCands(G);nv=cntVoters(G);ok=nc>=5&&nv>=7;
+    setTimer(ok?"⏳ Vote dans "+Math.max(0,Math.ceil(100-el))+"min":"📊 "+nc+"/5 cand | "+nv+"/7 votants");
+    if(isHost){if(!ok&&el>=30)doExpire();else if(ok&&el>=100)doVote();}
+  } else if(G.phase==="vote"){
+    el=(now-G.voteStart)/60000;
+    setTimer("🗳️ "+Math.max(0,Math.ceil(10-el))+"min");
+    if(isHost&&el>=10)doResults();
+  } else if(G.phase==="post-vote"){
+    el=(now-G.postVoteStart)/60000;
+    setTimer("⚡ "+Math.max(0,Math.ceil(90-el))+"min");
+    if(isHost&&el>=90)doEnd();
+  } else if(G.phase==="finished"){setTimer("✓ Terminée");}
+}
+
+function cntCands(g){return Object.values(g.players).filter(function(p){return p.role==="candidate_honest"||p.role==="candidate_fraud";}).length;}
+function cntVoters(g){return Object.values(g.players).filter(function(p){return p.role==="civil"||p.role==="journalist";}).length;}
+function cntRoles(g){var c={};RCFG.forEach(function(r){c[r.id]=0;});Object.values(g.players||{}).forEach(function(p){if(p.role&&c[p.role]!==undefined)c[p.role]++;});return c;}
+
+function doVote(){
+  if(!isHost||G.phase!=="free")return;
+  G.phase="vote";G.voteStart=Date.now();
+  sysPost(G,"🗳️ Les élections commencent ! 10 minutes pour voter.");
+  broadcastState();notif("🗳️ Vote lancé !","success");LPC=0;
+}
+function doResults(){
+  if(!isHost||G.phase!=="vote")return;
+  var vc={};
+  Object.values(G.players).forEach(function(p){if(p.voted&&p.voteFor&&p.voteFor!=="blank")vc[p.voteFor]=(vc[p.voteFor]||0)+1;});
+  var winner=null,maxV=0;
+  Object.entries(vc).forEach(function(e){if(e[1]>maxV){maxV=e[1];winner=e[0];}});
+  Object.values(G.players).forEach(function(p){
+    if(!p.voted||!p.voteFor||p.voteFor==="blank")return;
+    var cr=G.players[p.voteFor]?G.players[p.voteFor].role:null;
+    addExp(p.pseudo,cr==="candidate_honest"?30:15);
+  });
+  if(winner&&G.players[winner]){
+    var wR=G.players[winner].role,hon=wR==="candidate_honest";
+    G.players[winner].role=hon?"president_honest":"president_fraud";
+    if(hon)G.presidentHonest=winner;else G.presidentFraud=winner;
+    addExp(winner,hon?35:40);
+    sysPost(G,"🏆 "+winner+" élu "+(hon?"Président":"Président Frauduleux")+" avec "+maxV+" vote(s) !");
+  } else {sysPost(G,"🤷 Aucun vainqueur.");}
+  Object.values(G.players).forEach(function(p){
+    if((p.role==="candidate_honest"||p.role==="candidate_fraud")&&p.pseudo!==winner)addExp(p.pseudo,15);
+  });
+  G.phase="post-vote";G.postVoteStart=Date.now();
+  broadcastState();broadcast({type:"ACCOUNTS",accounts:loadLocal()});
+  notif("🏆 Résultats !","success");LPC=0;
+}
+function doExpire(){
+  if(!isHost||G.finished)return;
+  sysPost(G,"⚠️ Partie expirée (30 min sans conditions). +5 EXP aux candidats.");
+  Object.values(G.players).forEach(function(p){if(p.role==="candidate_honest"||p.role==="candidate_fraud")addExp(p.pseudo,5);});
+  G.phase="finished";G.finished=true;distMoney();
+  broadcastState();broadcast({type:"ACCOUNTS",accounts:loadLocal()});
+  LPC=0;refreshCurrentScreen();
+  setTimeout(function(){notif("Partie terminée.","warn");setTimeout(leaveGame,3000);},500);
+}
+function doEnd(){
+  if(!isHost||G.finished)return;
+  sysPost(G,"🏁 Partie terminée ! Merci à tous.");
+  if(G.presidentFraud&&(G.fraudTaxTotal||0)>0){
+    addMoney(G.presidentFraud,Math.floor(G.fraudTaxTotal*.25));
+    (G.ministers||[]).filter(function(m){return m.appointedBy===G.presidentFraud;}).forEach(function(m){addMoney(m.pseudo,Math.floor(G.fraudTaxTotal*.01));});
+  }
+  G.phase="finished";G.finished=true;distMoney();
+  broadcastState();broadcast({type:"ACCOUNTS",accounts:loadLocal()});
+  LPC=0;refreshCurrentScreen();
+  setTimeout(function(){notif("🏁 Terminée !","success");setTimeout(leaveGame,5000);},500);
+}
+function distMoney(){
+  Object.values(G.players).forEach(function(p){addMoney(p.pseudo,p.moneyThisGame||0);});
+  if(G.presidentHonest){
+    addMoney(G.presidentHonest,500);
+    (G.ministers||[]).filter(function(m){return m.appointedBy===G.presidentHonest;}).forEach(function(m){addMoney(m.pseudo,250);});
+  }
+}
+
+// ================================================================
+// AUTH
+// ================================================================
+// Sauvegarde l'état de session de partie (appelé à chaque changement d'écran)
+function saveGameSession(screen){
+  if(!G||!CU)return;
+  localStorage.setItem("lyc_game",JSON.stringify({
+    code:G.code, isHost:isHost, gameId:G.id,
+    screen:screen||"s-lobby", pseudo:CU,
+    role:SROLE||(G.players[CU]?G.players[CU].role:null),
+    roleConfirmed:G.players[CU]?G.players[CU].roleConfirmed:false
+  }));
+}
+
+function doLogin(){
+  var u=document.getElementById("lU").value.trim(),p=document.getElementById("lP").value;
+  var errEl=document.getElementById("lErr"),btn=document.getElementById("lBtn");
+  var found=null;
+  if(UDB[u])found=u;
+  else if(UDB[u.toLowerCase()])found=u.toLowerCase();
+  else{Object.keys(UDB).forEach(function(k){if(k.toLowerCase()===u.toLowerCase())found=k;});}
+  if(!found||UDB[found]!==p){errEl.textContent="Identifiants incorrects.";errEl.style.display="block";return;}
+  errEl.style.display="none";
+  btn.innerHTML='<span class="spin"></span> Reconnexion...';btn.disabled=true;
+  CU=found;localStorage.setItem("lyc_ses",CU);
+  // Vérifier s'il y a une session de partie à reprendre
+  var saved=null;
+  try{var raw=localStorage.getItem("lyc_game");if(raw)saved=JSON.parse(raw);}catch(e){}
+  // Si la session sauvegardée appartient bien à cet utilisateur
+  if(saved&&saved.code&&saved.pseudo===CU){
+    var cid="lyc-"+CU.replace(/[^a-z0-9]/gi,"")+"-"+Math.floor(Math.random()*9999);
+    initPeer(cid,function(pid){
+      btn.innerHTML="Se connecter";btn.disabled=false;
+      if(!pid){notif("Erreur P2P.","error");localStorage.removeItem("lyc_game");goMenu();return;}
+      rejoinGame(saved);
+    });
+  } else {
+    var cid2="lyc-"+CU.replace(/[^a-z0-9]/gi,"")+"-"+Math.floor(Math.random()*9999);
+    initPeer(cid2,function(pid){
+      btn.innerHTML="Se connecter";btn.disabled=false;
+      if(!pid){notif("Erreur P2P. Réessayez.","error");return;}
+      goMenu();
+    });
+  }
+}
+
+function rejoinGame(sg){
+  notif("Reconnexion à la partie "+sg.code+"...","info");
+  var hid=hostIdFromCode(sg.code);
+  if(sg.isHost){
+    // On était hôte : essayer de recréer le peer avec le même ID fixe
+    if(myPeer)try{myPeer.destroy();}catch(e){}
+    conns={};
+    initPeer(hid,function(pid){
+      if(!pid){
+        // ID hôte déjà pris par quelqu'un d'autre (migration) — rejoindre comme client
+        notif("Reconnexion en tant que joueur...","info");
+        var cid="lyc-"+CU.replace(/[^a-z0-9]/gi,"")+"-"+Math.floor(Math.random()*9999);
+        initPeer(cid,function(pid2){
+          if(!pid2){localStorage.removeItem("lyc_game");goMenu();return;}
+          _rejoinAsClient(sg,hid);
+        });
+        return;
+      }
+      // On récupère le rôle d'hôte
+      isHost=true; hostPeerId=myPeerId=pid;
+      // Reconstruire un état minimal si G est perdu
+      if(!G){
+        var acc=getAcc(CU),lvl=calcLvl(acc.exp||0);
+        G={id:sg.gameId||("g"+Date.now()),name:"Partie",creator:CU,code:sg.code,phase:"free",
+          hostPeerId:myPeerId,
+          players:{[CU]:{pseudo:CU,role:sg.role||null,roleConfirmed:sg.roleConfirmed||false,online:true,peerId:myPeerId,moneyThisGame:sal(lvl),voted:false,voteFor:null}},
+          p2p:{[myPeerId]:CU},posts:[],pinnedPosts:{},ministers:[],activeLaw:null,
+          presidentHonest:null,presidentFraud:null,ministerSlotsLeft:4,fraudMinisterSlotsLeft:4,
+          giveMoneySpent:0,fraudTaxTotal:0,freePhaseStart:Date.now(),voteStart:null,postVoteStart:null,
+          created:Date.now(),finished:false};
+      }
+      SROLE=sg.role||null;
+      startPing();
+      if(sg.screen==="s-game"&&G.players[CU]&&G.players[CU].roleConfirmed){
+        goGame();
+      } else {
+        showScr("s-lobby");renderLobby();
+      }
+      notif("Reconnecté en tant qu'hôte !","success");
+    });
+  } else {
+    _rejoinAsClient(sg,hid);
+  }
+}
+
+function _rejoinAsClient(sg,hid){
+  connectTo(hid,function(ok){
+    if(!ok){
+      notif("Partie introuvable. Code expiré ?","warn");
+      localStorage.removeItem("lyc_game");
+      goMenu();
+      return;
+    }
+    isHost=false;
+    SROLE=sg.role||null;
+    // L'écran cible sera appliqué quand on reçoit FULL_STATE
+    // On stocke l'intention de reconnexion pour que handleMsg puisse naviguer correctement
+    window._rejoinScreen=sg.screen||"s-lobby";
+    window._rejoinRoleConfirmed=sg.roleConfirmed||false;
+    showScr("s-lobby");renderLobby();
+    notif("Reconnecté ! Récupération de la partie...","success");
+  });
+}
+
+function doLogout(){
+  leaveGame(true);CU=null;localStorage.removeItem("lyc_ses");localStorage.removeItem("lyc_game");
+  try{if(myPeer)myPeer.destroy();}catch(e){}
+  myPeer=null;myPeerId=null;conns={};isHost=false;G=null;CGID=null;
+  stopTimer();if(PI)clearInterval(PI);PI=null;
+  showScr("s-login");
+}
+
+// ================================================================
+// NAVIGATION
+// ================================================================
+function showScr(id){
+  document.querySelectorAll(".scr").forEach(function(s){s.style.display="none";s.classList.remove("on");});
+  var el=document.getElementById(id);
+  if(el){el.style.display="flex";el.classList.add("on");}
+}
+function refreshCurrentScreen(){
+  if(document.getElementById("s-game").classList.contains("on")){LPC=Math.max(0,LPC);renderGame();}
+  else if(document.getElementById("s-lobby").classList.contains("on")){renderLobby();}
+  else if(document.getElementById("s-menu").classList.contains("on")){renderMenuUI();}
+}
+function goMenu(){
+  stopTimer();if(PI)clearInterval(PI);PI=null;
+  showScr("s-menu");renderMenuUI();
+  // Écouter annonces BroadcastChannel
+  try{if(!window._bc){window._bc=new BroadcastChannel("lyc_g");window._bc.onmessage=function(e){if(e.data&&e.data.type==="GAME_ANNOUNCE"){knownGames[e.data.gameId]=e.data;if(document.getElementById("s-menu").classList.contains("on"))renderGamesList();}}}}catch(ex){}
+}
+function goGame(){LPC=0;showScr("s-game");renderGame();startTimer();if(isHost)startPing();saveGameSession("s-game");}
+function goLB(){renderLB();showScr("s-lb");}
+function goProfile(){renderProf();showScr("s-prof");}
+
+// ================================================================
+// MENU
+// ================================================================
+function renderMenuUI(){
+  if(!CU)return;
+  var acc=getAcc(CU),lvl=calcLvl(acc.exp||0);
+  document.getElementById("mWel").textContent="Bienvenue, "+CU+" !";
+  document.getElementById("mSub").textContent=(acc.gamesPlayed||0)+" partie(s) jouée(s)";
+  document.getElementById("sLvl").textContent=lvl;
+  document.getElementById("sMoney").textContent=(acc.money||0)+"€";
+  document.getElementById("sExp").textContent=acc.exp||0;
+  var eInL=expInLvl(acc.exp||0,lvl),eN=expForNext(lvl),pct=Math.min(100,Math.round((eInL/eN)*100));
+  document.getElementById("expBar").style.width=pct+"%";
+  document.getElementById("expLbl").textContent=eInL+"/"+eN+" EXP";
+  document.getElementById("mInfo").innerHTML=
+    '<span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:4px;"></span>'+
+    '<span style="font-size:13px;font-weight:600;">'+esc(CU)+'</span> '+
+    '<span class="lvlb">Niv.'+lvl+'</span> '+
+    '<span style="font-size:12px;color:var(--gold);">'+( acc.money||0)+'€</span>';
+  var now=Date.now(),can=(now-(acc.lastGameCreate||0))>=86400000;
+  var btn=document.getElementById("cGBtn");
+  btn.disabled=!can;
+  btn.textContent=can?"+ Créer une partie":"Créer ("+Math.ceil((86400000-(now-(acc.lastGameCreate||0)))/60000)+"min)";
+  renderGamesList();
+}
+
+function renderGamesList(){
+  var ctr=document.getElementById("gList"),entries=Object.entries(knownGames);
+  if(!entries.length){ctr.innerHTML='<div class="card" style="padding:20px;text-align:center;color:rgba(245,240,232,.35);font-size:13px;">Aucune partie détectée.<br>Entrez un code ou créez une partie.</div>';return;}
+  var plbl={lobby:"Lobby",free:"Phase libre",vote:"🗳️ Vote","post-vote":"Post-élection",finished:"Terminée"};
+  ctr.innerHTML=entries.map(function(e){var id=e[0],g=e[1];
+    return '<div class="card ch" style="padding:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;" onclick="joinByCode(\''+(g.code||"")+'\')">'+ '<div><p style="font-size:14px;font-weight:600;">'+esc(g.name||"?")+'</p>'+'<p style="font-size:12px;color:rgba(245,240,232,.4);">Par '+esc(g.creator||"?")+' · '+(g.playerCount||1)+'/50 · Code : <strong>'+esc(g.code||"")+'</strong></p></div>'+
+      '<div style="display:flex;align-items:center;gap:6px;">'+
+        '<span class="badge" style="background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.2);font-size:11px;">'+( plbl[g.phase]||g.phase||"?")+'</span>'+
+        '<span style="font-size:11px;color:var(--green);">Rejoindre →</span>'+
+      '</div></div>';
+  }).join("");
+}
+
+// ================================================================
+// CRÉER / REJOINDRE
+// ================================================================
+function doCreateGame(){
+  var acc=getAcc(CU),now=Date.now();
+  if((now-(acc.lastGameCreate||0))<86400000){notif("Cooldown actif.","warn");return;}
+  var name=prompt("Nom de la partie :");
+  if(!name||!name.trim())return;
+  var code=genCode(),hid=hostIdFromCode(code);
+  if(myPeer)try{myPeer.destroy();}catch(e){}
+  conns={};isHost=false;
+  initPeer(hid,function(pid){
+    if(!pid){notif("Code pris, réessayez.","warn");return;}
+    isHost=true;hostPeerId=myPeerId=pid;
+    var lvl=calcLvl(acc.exp||0);CGID="g"+Date.now();
+    G={id:CGID,name:name.trim(),creator:CU,code:code,phase:"lobby",hostPeerId:myPeerId,
+      players:{[CU]:{pseudo:CU,role:null,roleConfirmed:false,online:true,peerId:myPeerId,moneyThisGame:sal(lvl),voted:false,voteFor:null}},
+      p2p:{[myPeerId]:CU},posts:[],pinnedPosts:{},ministers:[],activeLaw:null,
+      presidentHonest:null,presidentFraud:null,ministerSlotsLeft:4,fraudMinisterSlotsLeft:4,
+      giveMoneySpent:0,fraudTaxTotal:0,freePhaseStart:null,voteStart:null,postVoteStart:null,
+      created:Date.now(),finished:false};
+    setAcc(CU,function(a){a.lastGameCreate=now;a.gamesPlayed=(a.gamesPlayed||0)+1;});
+    SROLE=null;
+    localStorage.setItem("lyc_game",JSON.stringify({code:code,isHost:true,gameId:CGID,pseudo:CU,screen:"s-lobby",role:null,roleConfirmed:false}));
+    startPing();
+    showScr("s-lobby");renderLobby();
+    notif("Partie créée ! Code : "+code,"success");
+  });
+}
+
+function joinByCode(codeArg){
+  var code=(codeArg||document.getElementById("joinCode").value).trim().toUpperCase();
+  if(!code||code.length!==4){notif("Code invalide (4 caractères).","warn");return;}
+  var hid=hostIdFromCode(code);
+  notif("Connexion à "+code+"...","info");
+  connectTo(hid,function(ok){
+    if(!ok){notif("Partie introuvable. Vérifiez le code.","error");return;}
+    setAcc(CU,function(a){a.gamesPlayed=(a.gamesPlayed||0)+1;});
+    isHost=false;SROLE=null;
+    localStorage.setItem("lyc_game",JSON.stringify({code:code,isHost:false,pseudo:CU,screen:"s-lobby",role:null,roleConfirmed:false}));
+    showScr("s-lobby");
+    // Attendre le FULL_STATE de l'hôte
+    notif("Connecté ! En attente de la partie...","success");
+  });
+}
+
+// ================================================================
+// LOBBY
+// ================================================================
+function renderLobby(){
+  if(!G){
+    // Pas encore reçu le state — afficher un écran d'attente
+    document.getElementById("lobTitle").textContent="Connexion en cours...";
+    document.getElementById("lobSub").textContent="En attente des données de la partie...";
+    document.getElementById("lobCode").textContent="----";
+    document.getElementById("roleCards").innerHTML='<div style="grid-column:span 2;text-align:center;padding:20px;color:rgba(245,240,232,.5);">Chargement...</div>';
+    document.getElementById("confBtn").style.display="none";
+    document.getElementById("roleConfirmedMsg").style.display="none";
+    return;
+  }
+  document.getElementById("lobTitle").textContent=G.name;
+  document.getElementById("lobSub").textContent="Créée par "+G.creator;
+  document.getElementById("lobCode").textContent=G.code||"----";
+  var myD=G.players[CU],myC=myD&&myD.roleConfirmed;
+  var counts=cntRoles(G);
+  var ctr=document.getElementById("roleCards");
+
+  if(myC){
+    ctr.innerHTML="";
+    document.getElementById("confBtn").style.display="none";
+    document.getElementById("roleConfirmedMsg").style.display="block";
+  } else {
+    document.getElementById("roleConfirmedMsg").style.display="none";
+    ctr.innerHTML=RCFG.map(function(r){
+      var tk=counts[r.id]||0,av=r.max===Infinity?"∞":(r.max-tk);
+      var full=r.max!==Infinity&&tk>=r.max;
+      // Ne pas compter son propre rôle actuel comme "pris par un autre"
+      var myR=myD?myD.role:null;
+      var realOthers=(tk)-(myR===r.id?1:0);
+      var realFull=r.max!==Infinity&&realOthers>=r.max;
+      var sel=SROLE===r.id;
+      var cls="role-card"+(sel?" selected":"")+(realFull&&!sel?" disabled":"");
+      return '<div class="'+cls+'" onclick="'+(!realFull||sel?"selRole('"+r.id+"')":'')+ '">'+
+        '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">'+
+          '<span style="font-size:18px;">'+r.icon+'</span>'+
+          '<span style="font-size:13px;font-weight:600;">'+r.lbl+'</span>'+
+        '</div>'+
+        '<p style="font-size:11px;color:rgba(245,240,232,.45);margin-bottom:7px;">'+r.desc+'</p>'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;">'+
+          '<span class="badge '+r.bc+'" style="font-size:10px;">'+r.lbl+'</span>'+
+          '<span style="font-size:11px;color:'+(realFull?"var(--red)":"var(--green)")+';">'+(realFull?"Plein":av+" place(s)")+'</span>'+
+        '</div></div>';
+    }).join("");
+    document.getElementById("confBtn").style.display=SROLE?"block":"none";
+  }
+
+  // Joueurs
+  var pl=Object.values(G.players||{});
+  document.getElementById("lobCount").textContent="("+pl.length+"/50)";
+  document.getElementById("lobPlayers").innerHTML=pl.map(function(p){
+    var rl=p.roleConfirmed?rlbl(p.role):(p.role?rlbl(p.role)+" (non confirmé)":"En attente...");
+    var isHst=G.hostPeerId&&p.peerId===G.hostPeerId;
+    return '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:7px;background:var(--nl);">'+
+      '<span style="font-size:13px;">'+
+        '<span style="width:7px;height:7px;border-radius:50%;background:'+(p.online?"var(--green)":"#555")+';display:inline-block;margin-right:5px;"></span>'+
+        esc(p.pseudo)+(isHst?'<span class="hbadge">HÔTE</span>':'')+
+      '</span>'+
+      '<span style="font-size:11px;color:rgba(245,240,232,.45);">'+rl+'</span>'+
+    '</div>';
+  }).join("");
+}
+
+function selRole(roleId){
+  if(!G)return;
+  var myD=G.players[CU];if(myD&&myD.roleConfirmed)return;
+  var counts=cntRoles(G),cfg=RCFG.find(function(r){return r.id===roleId;});
+  var myR=myD?myD.role:null;
+  var others=(counts[roleId]||0)-(myR===roleId?1:0);
+  if(cfg.max!==Infinity&&others>=cfg.max){notif("Ce rôle est plein !","warn");return;}
+  SROLE=roleId;
+  doAction({type:"SELECT_ROLE",role:roleId,pseudo:CU});
+  // Mettre à jour localement pour affichage immédiat
+  if(G.players[CU])G.players[CU].role=roleId;
+  renderLobby();
+}
+
+function confirmRole(){
+  if(!SROLE){notif("Veuillez d'abord choisir un rôle.","warn");return;}
+  doAction({type:"CONFIRM_ROLE",role:SROLE,pseudo:CU});
+  if(isHost){
+    if(G.players[CU]){G.players[CU].role=SROLE;G.players[CU].roleConfirmed=true;}
+    if(G.phase==="lobby"){G.phase="free";G.freePhaseStart=Date.now();sysPost(G,"🏛️ La partie commence ! Phase libre.");}
+    broadcastState();
+    announceGame();
+    saveGameSession("s-game");
+    goGame();
+  } else {
+    if(G&&G.players[CU]){G.players[CU].role=SROLE;G.players[CU].roleConfirmed=true;}
+    saveGameSession("s-game");
+    notif("Rôle confirmé !","success");
+    goGame();
+  }
+}
+
+function announceGame(){
+  if(!G||!isHost)return;
+  var msg={type:"GAME_ANNOUNCE",gameId:G.id,name:G.name,creator:G.creator,phase:G.phase,playerCount:Object.keys(G.players).length,hostPeerId:myPeerId,code:G.code};
+  knownGames[G.id]=msg;
+  try{if(window._bc)window._bc.postMessage(msg);}catch(ex){}
+}
+
+// ================================================================
+// JEU
+// ================================================================
+function renderGame(){
+  if(!G)return;
+  var plbl={lobby:"Lobby",free:"Phase libre",vote:"🗳️ Élections","post-vote":"Post-élection",finished:"✓ Terminée"};
+  document.getElementById("gTitle").textContent=G.name;
+  document.getElementById("gPhase").textContent=plbl[G.phase]||G.phase;
+  var myD=G.players[CU];if(!myD)return;
+  var myR=myD.role;
+  document.getElementById("myRBadge").innerHTML='<span class="badge '+rbc(myR)+'">'+rdsp(myR)+'</span>';
+  document.getElementById("gMoney").textContent=myD.moneyThisGame+"€";
+  renderFeed(G);renderSidebar(G);updateBtns(G,myR,myD);
+  checkMinVote(G,myR);
+}
+
+function updateBtns(g,myR,myD){
+  var sh=function(id,v){document.getElementById(id).style.display=v?"inline-flex":"none";};
+  sh("voteBtn",g.phase==="vote"&&(myR==="civil"||myR==="journalist")&&!myD.voted);
+  sh("lawBtn",g.phase==="post-vote"&&myR==="president_fraud");
+  sh("minBtn",g.phase==="post-vote"&&(myR==="president_honest"||myR==="president_fraud"));
+  sh("giveBtn",g.phase==="post-vote"&&myR==="president_honest");
+}
+
+// ================================================================
+// FEED
+// ================================================================
+function renderFeed(g){
+  var feed=document.getElementById("feed");
+  var posts=g.posts||[],pinned=g.pinnedPosts||{};
+  var pa=document.getElementById("pinArea");
+  var pe=Object.entries(pinned).filter(function(e){return posts[parseInt(e[1])];});
+  if(pe.length){
+    pa.style.display="block";
+    pa.innerHTML='<div style="font-size:10px;color:var(--gold);font-weight:700;margin-bottom:5px;">📌 ÉPINGLÉS</div>'+
+      pe.map(function(e){var p=posts[parseInt(e[1])];if(!p)return"";
+        return'<div style="font-size:12px;padding:4px 8px;background:rgba(201,168,76,.07);border-radius:5px;border-left:3px solid var(--gold);margin-bottom:3px;"><strong>'+esc(p.author)+"</strong>: "+esc(p.content)+"</div>";
+      }).join("");
+  } else pa.style.display="none";
+
+  if(posts.length===LPC&&feed.children.length>0)return;
+  var atBot=(feed.scrollHeight-feed.clientHeight)<=(feed.scrollTop+80);
+  if(LPC===0)feed.innerHTML="";
+  var myR=g.players[CU]?g.players[CU].role:null;
+  posts.slice(LPC).forEach(function(p,ri){
+    var ai=LPC+ri,div=document.createElement("div");
+    if(p.isSystem){div.className="sys";div.textContent=p.content;}
+    else{
+      var rawR=p.role||(g.players[p.author]?g.players[p.author].role:null);
+      var vR=visRole(rawR,p.author),bc2=rbc(vR),rd=rdsp(vR);
+      var isPinned=Object.values(pinned).map(Number).includes(ai);
+      var canPin=myR==="journalist";
+      div.className="post"+(isPinned?" post-pin":"");
+      div.innerHTML=(isPinned?'<div style="font-size:10px;color:var(--gold);font-weight:700;margin-bottom:5px;">📌 ÉPINGLÉ</div>':"")+
+        '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:7px;">'+
+          '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">'+
+            '<span style="font-size:14px;font-weight:600;cursor:pointer;" onclick="showPV(\''+ esc(p.author)+'\')">'+esc(p.author)+'</span>'+
+            '<span class="badge '+bc2+'" style="font-size:10px;">'+rd+'</span>'+
+          '</div>'+
+          '<div style="display:flex;align-items:center;gap:5px;">'+
+            (canPin?'<button class="bo" style="padding:2px 7px;font-size:10px;" onclick="doPin('+ ai+')">'+( isPinned?"Désép.":"📌")+'</button>':"")+ '<span style="font-size:10px;color:rgba(245,240,232,.28);">'+fmtT(p.time)+'</span>'+
+          '</div>'+
+        '</div>'+
+        '<p style="font-size:14px;line-height:1.55;">'+esc(p.content)+'</p>';
+    }
+    feed.appendChild(div);
+  });
+  LPC=posts.length;
+  if(atBot)feed.scrollTop=feed.scrollHeight;
+}
+
+function pubPost(){
+  var inp=document.getElementById("pInput"),c=inp.value.trim();if(!c)return;
+  inp.value="";
+  doAction({type:"POST",content:c,pseudo:CU});
+  if(isHost){LPC=0;renderGame();}
+}
+
+function sysPost(g,msg){if(!g.posts)g.posts=[];g.posts.push({author:"Système",role:null,content:msg,time:Date.now(),isSystem:true});}
+function doPin(idx){doAction({type:"PIN",idx:idx,pseudo:CU});if(isHost){LPC=0;renderGame();}}
+
+// ================================================================
+// SIDEBAR
+// ================================================================
+function renderSidebar(g){
+  var pl=Object.values(g.players||{});
+  document.getElementById("gPCnt").textContent="("+pl.length+")";
+  document.getElementById("sidebar").innerHTML=pl.map(function(p){
+    var vR=visRole(p.role,p.pseudo),lbl=rdsp(vR);
+    var isH=g.hostPeerId&&p.peerId===g.hostPeerId;
+    return '<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 7px;border-radius:5px;cursor:pointer;transition:.15s;" onmouseover="this.style.background=\'rgba(201,168,76,.06)\'" onmouseout="this.style.background=\'\'" onclick="showPV(\''+ esc(p.pseudo)+'\')">'+
+      '<div style="display:flex;align-items:center;gap:4px;">'+
+        '<span style="width:6px;height:6px;border-radius:50%;background:'+(p.online?"var(--green)":"#555")+';display:inline-block;flex-shrink:0;"></span>'+
+        '<span style="font-size:12px;font-weight:'+(p.pseudo===CU?700:400)+';">'+esc(p.pseudo)+'</span>'+
+        (isH?'<span class="hbadge">H</span>':"")+
+      '</div>'+
+      '<span style="font-size:10px;color:rgba(245,240,232,.35);">'+lbl+'</span>'+
+    '</div>';
+  }).join("");
+}
+
+function updateSidebarCount(){
+  var cnt=Object.keys(conns).length+1;
+  var el=document.getElementById("gPCnt");
+  if(el&&G)el.textContent="("+Object.keys(G.players||{}).length+")";
+}
+
+// ================================================================
+// VOTE
+// ================================================================
+function openVoteM(){
+  if(!G||G.phase!=="vote")return;
+  var cands=Object.values(G.players).filter(function(p){return p.role==="candidate_honest"||p.role==="candidate_fraud";});
+  SVOTE=null;
+  document.getElementById("voteCands").innerHTML=
+    '<div class="vopt" onclick="selV(\'blank\',this)">⬜ Vote blanc</div>'+
+    cands.map(function(c){return'<div class="vopt" onclick="selV(\''+ esc(c.pseudo)+'\',this)"><span style="font-size:13px;font-weight:600;">'+esc(c.pseudo)+'</span> <span style="font-size:11px;color:rgba(245,240,232,.4);">Candidat</span></div>';}).join("");
+  OM("m-vote");
+}
+function selV(v,el){SVOTE=v;document.querySelectorAll(".vopt").forEach(function(e){e.classList.remove("sel");});el.classList.add("sel");}
+function submitVote(){
+  if(!SVOTE){notif("Choisissez un candidat.","warn");return;}
+  doAction({type:"VOTE",voteFor:SVOTE,pseudo:CU});
+  CM("m-vote");notif(SVOTE==="blank"?"Vote blanc.":"Vote enregistré !","success");
+  document.getElementById("voteBtn").style.display="none";
+}
+
+// ================================================================
+// LOIS
+// ================================================================
+function openLawM(){OM("m-law");}
+function submitLaw(){
+  var t=document.getElementById("lawT").value.trim(),a=parseInt(document.getElementById("lawA").value);
+  if(!t){notif("Entrez un intitulé.","warn");return;}
+  if(isNaN(a)||a<=0||a>7000){notif("Montant invalide (1–7000€).","warn");return;}
+  doAction({type:"SUBMIT_LAW",title:t,amount:a,pseudo:CU});
+  CM("m-law");document.getElementById("lawT").value="";document.getElementById("lawA").value="";
+  notif("Loi soumise !","success");
+}
+function checkMinVote(g,myR){
+  if(!g.activeLaw||myR!=="minister")return;
+  if(g.activeLaw.votes[CU]!==undefined)return;
+  document.getElementById("mvTxt").textContent='"'+ g.activeLaw.title+'" — '+g.activeLaw.amount+'€/joueur. Approuvez ?';
+  OM("m-mvote");
+}
+function mVote(approve){doAction({type:"MINISTER_VOTE",approve:approve,pseudo:CU});CM("m-mvote");}
+
+// ================================================================
+// MINISTRES
+// ================================================================
+function openMinM(){
+  if(!G)return;
+  var myR=G.players[CU]?G.players[CU].role:null,isH=myR==="president_honest";
+  var sk=isH?"ministerSlotsLeft":"fraudMinisterSlotsLeft";
+  var slots=G[sk]!==undefined?G[sk]:4;
+  document.getElementById("minSlots").textContent=slots;
+  var el=Object.values(G.players).filter(function(p){return p.pseudo!==CU&&p.role!=="minister"&&p.role!=="president_honest"&&p.role!=="president_fraud";});
+  document.getElementById("minList").innerHTML=el.length?
+    el.map(function(p){return'<div class="card" style="padding:9px;display:flex;align-items:center;justify-content:space-between;"><div><span style="font-size:13px;font-weight:600;">'+esc(p.pseudo)+'</span><span style="font-size:11px;color:rgba(245,240,232,.4);margin-left:7px;">'+rlbl(p.role)+'</span></div><button class="bg" style="font-size:12px;padding:4px 11px;" onclick="nomMin(\''+ esc(p.pseudo)+'\')">Nommer</button></div>';}).join(""):
+    '<p style="font-size:12px;color:rgba(245,240,232,.35);">Aucun joueur éligible.</p>';
+  OM("m-min");
+}
+function nomMin(pseudo){doAction({type:"NOMINATE",target:pseudo,pseudo:CU});CM("m-min");notif(pseudo+" nommé Ministre !","success");}
+
+// ================================================================
+// DONNER ARGENT
+// ================================================================
+function openGiveM(){
+  if(!G)return;
+  document.getElementById("giveBudget").textContent=200-(G.giveMoneySpent||0);
+  var pl=Object.values(G.players).filter(function(p){return p.pseudo!==CU;});
+  document.getElementById("givePlayer").innerHTML=pl.map(function(p){return'<option value="'+ esc(p.pseudo)+ '">'+esc(p.pseudo)+"</option>";}).join("");
+  OM("m-give");
+}
+function submitGive(){
+  var pseudo=document.getElementById("givePlayer").value,amt=parseInt(document.getElementById("giveAmt").value);
+  if(isNaN(amt)||amt<=0){notif("Montant invalide.","warn");return;}
+  var spent=G?G.giveMoneySpent||0:0;
+  if(spent+amt>200){notif("Budget max 200€.","warn");return;}
+  doAction({type:"GIVE_MONEY",target:pseudo,amount:amt,pseudo:CU});
+  CM("m-give");document.getElementById("giveAmt").value="";
+  notif(amt+"€ donnés à "+pseudo+" !","success");
+}
+
+// ================================================================
+// QUITTER
+// ================================================================
+function leaveGame(silent){
+  stopTimer();
+  if(isHost&&G){
+    var others=Object.keys(conns);
+    if(others.length>0)send(others[0],{type:"NEW_HOST"});
+  }
+  Object.values(conns).forEach(function(c){try{c.close();}catch(e){}});
+  conns={};isHost=false;G=null;CGID=null;SROLE=null;LPC=0;
+  localStorage.removeItem("lyc_game");
+  if(PI){clearInterval(PI);PI=null;}
+  if(!silent)goMenu();
+}
+
+// ================================================================
+// SETTERS UI
+// ================================================================
+function setTimer(t){var el=document.getElementById("gTimer");if(el)el.textContent=t;}
+function setP2PSt(t){var el=document.getElementById("p2pSt");if(el)el.textContent=t;}
+
+// ================================================================
+// CLASSEMENT
+// ================================================================
+function renderLB(){
+  var d=loadLocal();
+  var sorted=Object.values(d).sort(function(a,b){return(b.money||0)-(a.money||0);}).slice(0,100);
+  document.getElementById("lbList").innerHTML=sorted.length?sorted.map(function(a,i){
+    var lvl=calcLvl(a.exp||0),medal=i===0?"🥇":i===1?"🥈":i===2?"🥉":"#"+(i+1);
+    return'<div class="card" style="padding:13px;display:flex;align-items:center;justify-content:space-between;">'+
+      '<div style="display:flex;align-items:center;gap:10px;">'+
+        '<span style="font-size:18px;width:26px;text-align:center;">'+medal+'</span>'+
+        '<div><p style="font-size:14px;font-weight:600;">'+esc(a.pseudo||"?")+'</p><span class="lvlb">Niv.'+lvl+'</span></div>'+
+      '</div>'+
+      '<div style="text-align:right;"><p style="color:var(--gold);font-weight:700;">'+( a.money||0)+'€</p><p style="font-size:11px;color:rgba(245,240,232,.35);">'+( a.exp||0)+' EXP</p></div>'+
+    '</div>';
+  }).join(""):"<p style=\"text-align:center;color:rgba(245,240,232,.35);\" >Aucune donnée.</p>";
+}
+
+// ================================================================
+// PROFIL
+// ================================================================
+function renderProf(){
+  var acc=getAcc(CU),lvl=calcLvl(acc.exp||0);
+  document.getElementById("pAv").textContent=CU[0].toUpperCase();
+  document.getElementById("pPs").textContent=CU;
+  document.getElementById("pLvl").textContent="Niveau "+lvl;
+  document.getElementById("pMoney").textContent=(acc.money||0)+"€";
+  document.getElementById("pExp").textContent=acc.exp||0;
+  document.getElementById("pGames").textContent=acc.gamesPlayed||0;
+  var eInL=expInLvl(acc.exp||0,lvl),eN=expForNext(lvl);
+  document.getElementById("pNxt").textContent=eN-eInL;
+  var pct=Math.min(100,Math.round((eInL/eN)*100));
+  document.getElementById("pExpBar").style.width=pct+"%";
+  document.getElementById("pExpLbl").textContent=eInL+"/"+eN;
+}
+
+function showPV(pseudo){
+  var d=loadLocal(),acc=d[pseudo];if(!acc)return;
+  var lvl=calcLvl(acc.exp||0);
+  document.getElementById("pViewContent").innerHTML=
+    '<div style="text-align:center;margin-bottom:12px;">'+
+      '<div style="width:52px;height:52px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gl));color:var(--navy);">'+pseudo[0].toUpperCase()+'</div>'+
+      '<h3 style="font-size:16px;font-weight:700;">'+esc(pseudo)+'</h3>'+
+      '<span class="lvlb">Niveau '+lvl+'</span>'+
+    '</div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">'+
+      '<div class="stb"><div style="font-size:17px;font-weight:700;color:var(--gold);">'+( acc.money||0)+'€</div><div style="font-size:10px;color:rgba(245,240,232,.45);">Banque</div></div>'+
+      '<div class="stb"><div style="font-size:17px;font-weight:700;color:var(--gold);">'+( acc.exp||0)+'</div><div style="font-size:10px;color:rgba(245,240,232,.45);">EXP</div></div>'+
+    '</div>';
+  OM("m-pview");
+}
+
+// ================================================================
+// UTILS
+// ================================================================
+function esc(s){if(s===null||s===undefined)return"";return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function fmtT(ts){return new Date(ts).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});}
+function CM(id){document.getElementById(id).style.display="none";}
+function OM(id){document.getElementById(id).style.display="flex";}
+
+function notif(msg,type){
+  type=type||"success";
+  var c=document.getElementById("NC"),el=document.createElement("div");
+  el.className="notif";
+  var cols={success:"var(--green)",warn:"var(--acc)",error:"var(--red)",info:"var(--gold)"};
+  var ics={success:"✓",warn:"⚠",error:"✕",info:"ℹ"};
+  el.style.borderColor=cols[type]||"var(--gold)";
+  el.innerHTML='<div style="display:flex;align-items:center;gap:7px;"><span style="color:'+(cols[type])+';">'+( ics[type]||"ℹ")+'</span><span>'+esc(msg)+'</span></div>';
+  c.appendChild(el);
+  setTimeout(function(){el.style.opacity="0";el.style.transform="translateX(110%)";el.style.transition=".3s";setTimeout(function(){el.remove();},300);},3500);
+}
+
+// ================================================================
+// INIT
+// ================================================================
+window.addEventListener("DOMContentLoaded",function(){
+  document.querySelectorAll(".scr").forEach(function(s){s.style.display="none";});
+  document.getElementById("lP").addEventListener("keydown",function(e){if(e.key==="Enter")doLogin();});
+  document.getElementById("lU").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("lP").focus();});
+  // Pré-remplir pseudo si session sauvegardée
+  var saved=localStorage.getItem("lyc_ses");
+  if(saved&&UDB[saved])document.getElementById("lU").value=saved;
+  showScr("s-login");
+});
+</script>
+</body>
+</html>
